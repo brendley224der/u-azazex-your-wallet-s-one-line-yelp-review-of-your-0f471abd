@@ -32,6 +32,10 @@ def check_line(line: str) -> None:
     assert line == line.strip() and "\n" not in line, "must be one line"
     assert 1 <= len(line) <= 199, "must fit the 1-199 character gate"
     assert line.strip(), "must not be only whitespace"
+    # Yelp voice: the review must open with its star rating and keep the
+    # Ambience/Service framing that makes it read as a review, not a quip.
+    assert line.startswith("★★☆☆☆ "), "must open with the two-star rating"
+    assert "Ambience:" in line and "Service:" in line, "keep Yelp framing"
 
 
 def main() -> None:
